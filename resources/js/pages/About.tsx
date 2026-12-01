@@ -5,15 +5,15 @@ import { LayoutDashboard, MapPin, Shield, Wallet } from 'lucide-react';
 const pillars = [
     {
         icon: Shield,
-        title: 'Intervenants certifiés',
+        title: 'Intervenants professionnels indépendants',
         description:
-            'SIRET, URSSAF et assurance professionnelle vérifiés avant intégration au réseau — la meilleure protection contre le travail dissimulé.',
+            'Statut professionnel (SIRET) et assurance vérifiés avant intégration au réseau — la meilleure protection contre le travail dissimulé.',
     },
     {
         icon: Wallet,
         title: 'Paiement sécurisé',
         description:
-            'Réglé en ligne avant l’intervention, reversé aux intervenants seulement après votre validation finale.',
+            'Réglé en ligne avant l’intervention, en toute sécurité, puis reversé aux intervenants après la clôture.',
     },
     {
         icon: LayoutDashboard,
@@ -25,7 +25,7 @@ const pillars = [
         icon: MapPin,
         title: 'Un réseau de brigades',
         description:
-            'Co-assignation automatique de plusieurs intervenants certifiés selon la superficie de votre bien, pour ne jamais dépasser 125 m² de charge chacun.',
+            'Co-assignation de plusieurs intervenants professionnels indépendants selon la superficie de votre bien, pour ne jamais dépasser 125 m² chacun.',
     },
 ];
 
@@ -42,7 +42,7 @@ export default function About() {
                         <h1>À propos de Vimaiz</h1>
                         <p>
                             Chez Vimaiz, nous croyons que l&apos;éloignement ne doit jamais
-                            justifier la perte de contrôle sur votre grand patrimoine.
+                            signifier la perte de contrôle sur votre propriété.
                         </p>
                     </div>
                 </div>
@@ -80,9 +80,10 @@ export default function About() {
                             </p>
                             <p>
                                 Nous avons donc fait un choix : nous concentrer exclusivement sur
-                                les grandes résidences secondaires, celles de plus de 200 m², et
-                                construire pour elles l&apos;organisation qu&apos;elles méritent —
-                                des brigades de plusieurs intervenants certifiés, coordonnées comme
+                                les grandes propriétés de 200 m² et plus proposées en location
+                                courte durée, et construire pour elles l&apos;organisation
+                                qu&apos;elles méritent — des équipes d&apos;intervenants professionnels
+                                indépendants, coordonnées comme
                                 une seule équipe, suivies du début à la fin.
                             </p>
                             <p>Notre mission tient en une phrase :</p>

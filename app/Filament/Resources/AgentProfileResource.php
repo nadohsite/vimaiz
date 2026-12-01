@@ -10,6 +10,7 @@ use App\Notifications\AgentSuspendedNotification;
 use App\Notifications\AgentWarningNotification;
 use App\Notifications\DocumentsRejectedNotification;
 use App\Notifications\DocumentsVerifiedNotification;
+use App\Support\AgentProfileChecklist;
 use App\Support\AgentQualityMetrics;
 use BackedEnum;
 use Filament\Actions\Action;
@@ -20,10 +21,12 @@ use Filament\Actions\ViewAction;
 use Filament\Forms;
 use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
+use Filament\Schemas\Components\Group;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Tables;
 use Filament\Tables\Table;
+use Illuminate\Support\HtmlString;
 use UnitEnum;
 
 class AgentProfileResource extends Resource
@@ -46,25 +49,159 @@ class AgentProfileResource extends Resource
     {
         return $schema
             ->schema([
-                Section::make('Informations Intervenant')
+                // Ce qu'il reste à faire à l'intervenant (mêmes règles que la
+                // relance « profil incomplet »).
+                Section::make('À compléter par l’intervenant')
+                    ->icon('heroicon-o-clipboard-document-check')
+                    ->visible(fn (?AgentProfile $record) => $record?->user !== null)
                     ->schema([
-                        Forms\Components\Select::make('user_id')
-                            ->label('Utilisateur')
-                            ->relationship('user', 'name')
-                            ->disabled(),
-                        Forms\Components\Select::make('agent_type')
-                            ->label('Type')
-                            ->options([
-                                'individual' => 'Particulier',
-                                'company' => 'Entreprise',
+                        Forms\Components\Placeholder::make('checklist')
+                            ->hiddenLabel()
+                            ->content(function (?AgentProfile $record): HtmlString {
+                                $missing = $record?->user ? AgentProfileChecklist::missing($record->user) : [];
+
+                                if ($missing === []) {
+                                    return new HtmlString('<span style="color:#16a34a;font-weight:600;">✓ Profil complet : rien ne manque.</span>');
+                                }
+
+                                return new HtmlString('<ul style="margin:0;padding-left:18px;list-style:disc;">'
+                                    .collect($missing)->map(fn ($item) => '<li style="margin:4px 0;"><strong>'
+                                        .e($item['label']).'</strong>'
+                                        .($item['blocking'] ? '' : ' <em>(pour être payé)</em>')
+                                        .' — '.e($item['action']).'</li>')->implode('')
+                                    .'</ul>');
+                            }),
+                    ]),
+
+                Section::make('Identité et contact')
+                    ->schema([
+                        Group::make()
+                            ->relationship('user')
+                            ->schema([
+                                Forms\Components\TextInput::make('first_name')
+                                    ->label('Prénom')
+                                    ->maxLength(255),
+                                Forms\Components\TextInput::make('last_name')
+                                    ->label('Nom')
+                                    ->maxLength(255),
+                                Forms\Components\TextInput::make('name')
+                                    ->label('Nom affiché')
+                                    ->required()
+                                    ->maxLength(255),
+                                Forms\Components\TextInput::make('email')
+                                    ->label('E-mail')
+                                    ->email()
+                                    ->required()
+                                    ->unique(table: 'users', column: 'email', ignoreRecord: true)
+                                    ->maxLength(255),
+                                Forms\Components\TextInput::make('phone')
+                                    ->label('Téléphone')
+                                    ->tel()
+                                    ->maxLength(30),
+                                Forms\Components\Toggle::make('is_active')
+                                    ->label('Compte actif')
+                                    ->inline(false),
                             ])
-                            ->disabled(),
+                            ->columns(2)
+                            ->columnSpanFull(),
+                        Forms\Components\Placeholder::make('reference_address')
+                            ->label('Adresse de référence (missions proposées autour)')
+                            ->content(function (?AgentProfile $record): string {
+                                $address = $record?->user?->referenceAddress();
+
+                                if (! $address) {
+                                    return '— Non renseignée : l’intervenant ne reçoit aucune proposition.';
+                                }
+
+                                return trim(collect([$address->street_address, $address->postal_code, $address->city])
+                                    ->filter()->implode(', '));
+                            })
+                            ->columnSpanFull(),
+                    ])->columns(2),
+
+                Section::make('Statut professionnel')
+                    ->schema([
+                        Forms\Components\Select::make('company_type')
+                            ->label('Statut')
+                            ->options([
+                                'auto_entrepreneur' => 'Auto-entrepreneur / micro-entreprise',
+                                'societe' => 'Société',
+                            ]),
                         Forms\Components\TextInput::make('company_name')
-                            ->label('Nom entreprise')
-                            ->disabled(),
+                            ->label('Nom de l’entreprise')
+                            ->maxLength(255),
                         Forms\Components\TextInput::make('siret')
                             ->label('SIRET')
-                            ->disabled(),
+                            ->helperText('Facultatif : le document SIRET (KBIS ou INSEE) fait foi.')
+                            ->rule('regex:/^\\d{14}$/')
+                            ->dehydrateStateUsing(fn (?string $state) => $state ? preg_replace('/\\s+/', '', $state) : null),
+                        Forms\Components\TextInput::make('tva_number')
+                            ->label('N° de TVA')
+                            ->maxLength(50),
+                        Forms\Components\TextInput::make('website')
+                            ->label('Site web')
+                            ->url()
+                            ->maxLength(255),
+                    ])->columns(2),
+
+                Section::make('Activité')
+                    ->schema([
+                        Forms\Components\Textarea::make('description')
+                            ->label('Présentation')
+                            ->rows(3)
+                            ->columnSpanFull(),
+                        Forms\Components\TextInput::make('experience_years')
+                            ->label('Années d’expérience')
+                            ->numeric()
+                            ->minValue(0)
+                            ->maxValue(60),
+                        Forms\Components\CheckboxList::make('supported_property_types')
+                            ->label('Types de biens')
+                            ->options([
+                                'villa' => 'Villa',
+                                'maison' => 'Maison',
+                                'chalet' => 'Chalet',
+                                'gite' => 'Gîte',
+                                'appartement' => 'Grand appartement',
+                            ])
+                            ->columns(3)
+                            ->columnSpanFull(),
+                        Forms\Components\TextInput::make('max_surface_area')
+                            ->label('Surface maximale indiquée (m²)')
+                            ->helperText('Indication donnée à l’inscription. Les missions sont réalisées en équipe : 125 m² maximum par intervenant.')
+                            ->numeric()
+                            ->minValue(0),
+                        Forms\Components\TextInput::make('vehicle_type')
+                            ->label('Véhicule')
+                            ->maxLength(100),
+                        Forms\Components\Toggle::make('is_available')
+                            ->label('Disponible pour recevoir des missions'),
+                        Forms\Components\Toggle::make('has_own_equipment')
+                            ->label('Possède son matériel'),
+                        Forms\Components\Toggle::make('has_driving_license')
+                            ->label('Permis de conduire'),
+                        Forms\Components\Toggle::make('has_vehicle')
+                            ->label('Véhiculé'),
+                    ])->columns(2),
+
+                Section::make('Conformité')
+                    ->schema([
+                        Forms\Components\Placeholder::make('rcp_status')
+                            ->label('Clause RC Pro')
+                            ->content(fn (?AgentProfile $record): string => $record?->rcp_clause_accepted
+                                ? 'Acceptée'.($record->rcp_clause_accepted_at ? ' le '.$record->rcp_clause_accepted_at->format('d/m/Y') : '')
+                                : 'Non acceptée'),
+                        Forms\Components\Placeholder::make('documents_status')
+                            ->label('Documents obligatoires')
+                            ->content(function (?AgentProfile $record): string {
+                                if (! $record) {
+                                    return '—';
+                                }
+
+                                return collect(AgentProfileChecklist::REQUIRED_DOCUMENTS)
+                                    ->map(fn ($doc, $field) => (filled($record->{$field}) ? '✓ ' : '✗ ').$doc[0])
+                                    ->implode(' · ');
+                            }),
                     ])->columns(2),
 
                 Section::make('Coordonnées bancaires')
@@ -93,6 +230,15 @@ class AgentProfileResource extends Resource
                             ->label('Raison du rejet')
                             ->visible(fn ($get) => $get('verification_status') === 'rejected'),
                     ]),
+
+                Section::make('Notes internes')
+                    ->schema([
+                        Forms\Components\Textarea::make('admin_notes')
+                            ->hiddenLabel()
+                            ->placeholder('Visible uniquement par l’équipe Vimaiz.')
+                            ->rows(3),
+                    ])
+                    ->collapsed(),
 
                 Section::make('Statistiques')
                     ->schema([

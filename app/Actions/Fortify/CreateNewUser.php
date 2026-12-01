@@ -36,7 +36,7 @@ class CreateNewUser implements CreatesNewUsers
             // Agent specific validation
             'agent_type' => ['required_if:role,agent', 'string', 'in:individual,company'],
             'experience_years' => ['required_if:role,agent', 'nullable', 'integer', 'min:0'],
-            'max_surface_area' => ['required_if:role,agent', 'nullable', 'string', 'in:small,medium,large,extra'],
+            'max_surface_area' => ['required_if:role,agent', 'nullable', 'string', 'in:m200,m300,m500,extra'],
             'supported_property_types' => ['required_if:role,agent', 'nullable', 'array'],
             'supported_property_types.*' => [Rule::in(array_keys(Property::TYPES))],
             'street_address' => ['required_if:role,agent', 'nullable', 'string', 'max:255'],
@@ -66,10 +66,11 @@ class CreateNewUser implements CreatesNewUsers
         // If agent, create profile with details
         if ($input['role'] === 'agent') {
             // Map surface category to numeric value for backend matching
+            // Vimaiz : biens de 200 m² minimum, la plus petite tranche part de 200 m².
             $surfaceMap = [
-                'small' => 50,
-                'medium' => 100,
-                'large' => 200,
+                'm200' => 300,
+                'm300' => 500,
+                'm500' => 1000,
                 'extra' => 9999,
             ];
 
@@ -77,7 +78,7 @@ class CreateNewUser implements CreatesNewUsers
                 'type' => $input['agent_type'] ?? 'individual',
                 'experience_years' => $input['experience_years'] ?? 0,
                 'supported_property_types' => $input['supported_property_types'] ?? [],
-                'max_surface_area' => $surfaceMap[$input['max_surface_area'] ?? 'medium'] ?? 100,
+                'max_surface_area' => $surfaceMap[$input['max_surface_area'] ?? 'm200'] ?? 300,
                 'verification_status' => 'pending',
                 'is_available' => true, // Make available by default after onboarding info is provided
             ]);

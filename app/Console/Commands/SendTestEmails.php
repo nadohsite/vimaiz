@@ -262,8 +262,21 @@ class SendTestEmails extends Command
                 'label' => 'Relance profil intervenant',
                 'groups' => ['agent'],
                 'factory' => fn () => new AgentProfileIncompleteReminder([
-                    'Numéro SIRET',
-                    'Pièce d\'identité',
+                    [
+                        'label' => 'Extrait KBIS ou avis de situation INSEE',
+                        'action' => 'Déposez le document qui atteste votre statut de professionnel indépendant.',
+                        'url' => url('/agent/documents'),
+                    ],
+                    [
+                        'label' => 'Adresse de référence',
+                        'action' => 'Saisissez votre adresse dans votre profil et choisissez-la dans la liste proposée : sans elle, aucune intervention ne peut vous être proposée.',
+                        'url' => url('/settings/profile'),
+                    ],
+                    [
+                        'label' => 'Pièce d’identité',
+                        'action' => 'Déposez une copie recto-verso de votre carte d’identité ou de votre passeport.',
+                        'url' => url('/agent/documents'),
+                    ],
                 ]),
             ],
             'documents-verified' => [

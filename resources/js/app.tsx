@@ -12,7 +12,9 @@ import { route } from 'ziggy-js';
 // Make route function available globally
 window.route = route;
 
-const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
+// Nom affiché dans l'onglet du navigateur (« Connexion - Vimaiz »).
+// On ignore VITE_APP_NAME, souvent resté à « Laravel » dans le .env.
+const appName = 'Vimaiz';
 
 router.on('invalid', (event) => {
     const status = event.detail.response.status;

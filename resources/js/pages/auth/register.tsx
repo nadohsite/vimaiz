@@ -41,7 +41,7 @@ export default function Register({ extendedRadiusKm = 150 }: { extendedRadiusKm?
     agent_type: 'individual',
     phone: '',
     experience_years: '',
-    max_surface_area: 'medium',
+    max_surface_area: 'm200',
     supported_property_types: [] as string[],
     street_address: '',
     city: '',
@@ -93,7 +93,7 @@ export default function Register({ extendedRadiusKm = 150 }: { extendedRadiusKm?
 
   return (
     <AuthLayout
-      title={step === 1 ? "Créer un compte" : "Dites-en plus sur vous"}
+      title={step === 1 ? "Créer un compte" : "Dites-nous en plus sur vous"}
       description={step === 1 ? "Entrez vos coordonnées pour commencer" : "Ces informations nous aideront à vous mettre en avant auprès des clients"}
     >
       <Head title="Inscription">
@@ -327,17 +327,17 @@ export default function Register({ extendedRadiusKm = 150 }: { extendedRadiusKm?
                       <Label className="text-sm font-semibold text-slate-700">Surface maximale supportée</Label>
                       <Select 
                         name="max_surface_area" 
-                        defaultValue={data.max_surface_area || "medium"}
+                        defaultValue={data.max_surface_area || "m200"}
                         onValueChange={(val) => setData('max_surface_area', val)}
                       >
                         <SelectTrigger className="h-11 rounded-xl border-slate-200 bg-white text-slate-900 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20">
                           <SelectValue placeholder="Surface max" />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="small">Petite (- 50 m²)</SelectItem>
-                          <SelectItem value="medium">Moyenne (- 100 m²)</SelectItem>
-                          <SelectItem value="large">Grande (- 200 m²)</SelectItem>
-                          <SelectItem value="extra">Illimitée (+ 200 m²)</SelectItem>
+                          <SelectItem value="m200">200 à 300 m²</SelectItem>
+                          <SelectItem value="m300">300 à 500 m²</SelectItem>
+                          <SelectItem value="m500">500 à 1 000 m²</SelectItem>
+                          <SelectItem value="extra">Plus de 1 000 m²</SelectItem>
                         </SelectContent>
                       </Select>
                       <InputError message={errors.max_surface_area} />

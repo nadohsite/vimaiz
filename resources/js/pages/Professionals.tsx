@@ -101,7 +101,7 @@ const faqs: { question: string; answer: FaqAnswer }[] = [
         question: 'Qui peut rejoindre Vimaiz ?',
         answer: {
             paragraphs: [
-                'Vimaiz est ouvert aux professionnels du ménage et de la propreté exerçant légalement leur activité.',
+                'Vimaiz est ouvert aux intervenants professionnels indépendants du secteur de l’entretien, exerçant légalement leur activité, qui souhaitent intervenir dans des propriétés de 200 m² et plus proposées en location courte durée.',
                 'Pour rejoindre le réseau Vimaiz, il est obligatoire de disposer d’une entreprise déclarée (micro-entreprise, société ou tout autre statut professionnel autorisé). Cette condition garantit un réseau de professionnels sérieux et conformes aux exigences réglementaires.',
                 'Chaque profil est vérifié avant son intégration afin d’assurer la qualité et la fiabilité du réseau.',
             ],
@@ -138,8 +138,8 @@ const faqs: { question: string; answer: FaqAnswer }[] = [
         question: 'Comment fonctionnent les interventions ?',
         answer: {
             paragraphs: [
-                'Lorsqu’une nouvelle intervention est publiée, les intervenants disponibles sont immédiatement notifiés.',
-                'Le premier intervenant à accepter l’intervention en devient responsable et retrouve toutes les informations nécessaires depuis son espace Vimaiz.',
+                'Chaque intervention est réalisée en équipe : Vimaiz co-assigne plusieurs intervenants selon la superficie du bien, 125 m² maximum par intervenant.',
+                'Les intervenants disponibles dans la zone reçoivent une proposition. Le premier à accepter devient le référent de l’équipe, et l’intervention est confirmée au propriétaire une fois l’équipe réunie. Chacun retrouve toutes les informations nécessaires depuis son espace Vimaiz.',
             ],
         },
     },

@@ -11,7 +11,8 @@ class AgentProfileIncompleteReminder extends Notification
     use Queueable;
 
     /**
-     * @param  list<string>  $missingItems  Labels of missing profile items/documents
+     * @param  list<array{label: string, action?: string, url?: string}|string>  $missingItems
+     *         Éléments manquants (voir App\Support\AgentProfileChecklist)
      */
     public function __construct(
         public array $missingItems = [],
@@ -25,19 +26,41 @@ class AgentProfileIncompleteReminder extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
-            ->subject('Complétez votre profil intervenant')
+            ->subject($this->subject())
             ->view('emails.reminder-agent-profile', [
                 'notifiable' => $notifiable,
-                'missingItems' => $this->missingItems,
+                'missingItems' => $this->items(),
             ]);
+    }
+
+    /** Normalise les éléments (texte simple accepté pour compatibilité). */
+    protected function items(): array
+    {
+        return array_values(array_map(
+            fn ($item) => is_array($item)
+                ? $item + ['action' => null, 'url' => url('/agent/documents')]
+                : ['label' => (string) $item, 'action' => null, 'url' => url('/agent/documents')],
+            $this->missingItems,
+        ));
+    }
+
+    protected function subject(): string
+    {
+        $count = count($this->missingItems);
+
+        return match (true) {
+            $count === 1 => 'Profil intervenant : il vous reste 1 élément à compléter',
+            $count > 1 => 'Profil intervenant : il vous reste '.$count.' éléments à compléter',
+            default => 'Complétez votre profil intervenant',
+        };
     }
 
     public function toArray(object $notifiable): array
     {
         return [
             'type' => 'agent_profile_incomplete',
-            'message' => 'Votre profil est incomplet : complétez-le pour commencer à recevoir des interventions.',
-            'url' => '/agent/documents',
+            'message' => 'Profil à compléter : '.implode(', ', array_column($this->items(), 'label')).'.',
+            'url' => parse_url($this->items()[0]['url'] ?? '/agent/documents', PHP_URL_PATH) ?: '/agent/documents',
         ];
     }
 }

@@ -9,6 +9,7 @@ use App\Models\User;
 use App\Notifications\AgentProfileIncompleteReminder;
 use App\Notifications\ClientBookingReminder;
 use App\Notifications\ClientProfileIncompleteReminder;
+use App\Support\AgentProfileChecklist;
 use Illuminate\Console\Command;
 
 class SendEngagementReminders extends Command
@@ -17,13 +18,6 @@ class SendEngagementReminders extends Command
                             {--dry-run : Affiche les destinataires sans rien envoyer}';
 
     protected $description = 'Relance (toutes les 48h max par utilisateur) : agents au profil incomplet, clients au profil incomplet, clients sans ménage planifié';
-
-    /** Documents obligatoires pour un profil agent complet */
-    protected array $requiredAgentDocuments = [
-        'id_document' => 'Pièce d\'identité',
-        'address_proof' => 'Justificatif de domicile',
-        'siret_document' => 'Extrait KBIS ou INSEE',
-    ];
 
     public function handle(): int
     {
@@ -70,14 +64,14 @@ class SendEngagementReminders extends Command
                         continue;
                     }
 
-                    $missing = $this->missingAgentItems($profile);
+                    $missing = AgentProfileChecklist::missing($agent);
 
                     if (empty($missing)) {
                         continue; // profil complet
                     }
 
                     if ($dryRun) {
-                        $this->line("  [agent] {$agent->email} — manque: " . implode(', ', $missing));
+                        $this->line("  [agent] {$agent->email} — manque: ".implode(', ', array_column($missing, 'label')));
                     } else {
                         $agent->notify(new AgentProfileIncompleteReminder($missing));
                         $agent->forceFill(['last_reminder_sent_at' => now()])->save();
@@ -88,37 +82,6 @@ class SendEngagementReminders extends Command
             });
 
         return $sent;
-    }
-
-    /**
-     * Liste des éléments manquants du profil agent.
-     *
-     * @return list<string>
-     */
-    protected function missingAgentItems(?AgentProfile $profile): array
-    {
-        if (! $profile) {
-            return ['Profil agent (informations de base)'];
-        }
-
-        $missing = [];
-
-        if (empty($profile->siret)) {
-            $missing[] = 'Numéro SIRET';
-        }
-
-        foreach ($this->requiredAgentDocuments as $field => $label) {
-            if (empty($profile->{$field})) {
-                $missing[] = $label;
-            }
-        }
-
-        // Documents fournis mais jamais soumis/validés
-        if (empty($missing) && ! $profile->isVerified()) {
-            $missing[] = 'Validation de vos documents (soumettez-les depuis votre espace)';
-        }
-
-        return $missing;
     }
 
     /**
