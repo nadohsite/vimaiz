@@ -3253,7 +3253,7 @@
 
     .welcome-page .hero .hero-title {
         font-size: 40px;
-        font-size: min(54px, calc(100cqw / 17));
+        font-size: min(52px, calc(100cqw / 19.2));
         line-height: 1.12;
         text-wrap: initial;
     }
@@ -3549,4 +3549,17 @@
 .welcome-page .estimator-summary .estimator-detail {
     line-height: 1.5;
     overflow-wrap: anywhere;
+}
+
+/* Sous-titre du héros plus long (propriétaires + agences) : texte plus petit */
+.welcome-page .hero .hero-sub.hero-sub-long {
+    font-size: 16.5px;
+    line-height: 1.6;
+    max-width: 56ch;
+}
+
+@media (max-width: 640px) {
+    .welcome-page .hero .hero-sub.hero-sub-long {
+        font-size: 15px;
+    }
 }

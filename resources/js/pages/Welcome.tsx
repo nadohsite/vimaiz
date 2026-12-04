@@ -30,13 +30,13 @@ const PROPRIETAIRE_FAQS = [
     {
         question: 'Qu’est-ce que Vimaiz ?',
         answer: [
-            'Vimaiz est une plateforme de suivi opérationnel destinée aux propriétaires de biens de 200 m² minimum proposés en location courte durée. Elle leur permet de suivre à distance le déroulement des interventions et de garder une visibilité sur leur propriété.',
+            'Vimaiz est une plateforme conçue pour les propriétaires à distance et les agences immobilières qui gèrent des biens de 200 m² minimum en location courte durée. Elle permet de faire appel facilement à des intervenants professionnels indépendants vérifiés et de suivre en direct le bon déroulement de l’entretien, du début à la fin.',
         ],
     },
     {
         question: 'À qui s’adresse Vimaiz ?',
         answer: [
-            'Vimaiz s’adresse exclusivement aux propriétaires de propriétés d’au moins 200 m², proposées en location courte durée, qui vivent à distance de leur bien et souhaitent en suivre les interventions sans être sur place.',
+            'Vimaiz s’adresse uniquement aux propriétaires de grands logements d’au moins 200 m² qui vivent loin de leur bien, ainsi qu’aux agences immobilières qui gèrent ces propriétés en location courte durée et souhaitent confier l’entretien à des intervenants professionnels indépendants vérifiés, tout en gardant un œil sur chaque intervention.',
         ],
     },
     {
@@ -559,8 +559,8 @@ export default function Welcome({
 
     return (
         <PublicLayout
-            title="VIMAIZ — Votre propriété fait 200 m² ou plus et vous la louez à distance ?"
-            description="Gardez le contrôle, même lorsque vous êtes loin. Avec Vimaiz, suivez chaque intervention depuis votre espace personnel."
+            title="VIMAIZ — Vous gérez ou possédez un grand bien de plus de 200 m² à distance ?"
+            description="Propriétaires éloignés et agences immobilières de gestion, suivez chaque intervention de propreté en temps réel depuis votre espace Vimaiz et préservez la réputation de votre patrimoine."
         >
             {/* Volet 1 — Header / bloc héros */}
             <section
@@ -571,14 +571,15 @@ export default function Welcome({
                     <div>
                         <h1 className="rise-2 hero-title">
                             {/* Deux lignes fixes sur ordinateur et tablette */}
+                            <span className="hero-line">Vous gérez ou possédez un grand bien</span>{' '}
                             <span className="hero-line">
-                                Votre propriété fait <span className="hero-hl">200&nbsp;m² ou plus</span>
-                            </span>{' '}
-                            <span className="hero-line">et vous la louez à distance&nbsp;?</span>
+                                de <span className="hero-hl">plus de 200&nbsp;m²</span> à distance&nbsp;?
+                            </span>
                         </h1>
-                        <p className="hero-sub rise-3">
-                            Gardez le contrôle, même lorsque vous êtes loin. Avec Vimaiz, suivez
-                            chaque intervention depuis votre espace personnel.
+                        <p className="hero-sub hero-sub-long rise-3">
+                            Propriétaires éloignés et agences immobilières de gestion, suivez chaque
+                            intervention de propreté en temps réel depuis votre espace Vimaiz et
+                            préservez la réputation de votre patrimoine.
                         </p>
                         <div className="hero-ctas rise-4">
                             <a className="btn btn-primary" href="#estimateur">
@@ -668,14 +669,14 @@ export default function Welcome({
             <section id="pourquoi" className="night-band">
                 <div className="wrap night-grid">
                     <div>
-                        <h2>Plus besoin d&apos;être sur place pour suivre les interventions.</h2>
+                        <h2>Ne stressez plus.</h2>
                         <p className="sec-sub">
-                            Vimaiz accompagne exclusivement les propriétaires de biens de
-                            200&nbsp;m² minimum proposés en location courte durée.
+                            Propriétaires à distance et agences immobilières gérant des biens de
+                            200&nbsp;m² minimum en location courte durée.
                         </p>
                         <p className="sec-sub">
-                            De l&apos;arrivée au départ des intervenants, vous gardez une
-                            visibilité sur chaque prestation.
+                            De l&apos;arrivée jusqu&apos;au départ des intervenants, gardez une
+                            visibilité totale sur chaque prestation.
                         </p>
                         <ul className="night-points">
                             <li>Arrivée de chaque intervenant validée par géolocalisation.</li>
