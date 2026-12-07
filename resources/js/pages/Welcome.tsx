@@ -30,13 +30,18 @@ const PROPRIETAIRE_FAQS = [
     {
         question: 'Qu’est-ce que Vimaiz ?',
         answer: [
-            'Vimaiz est une plateforme conçue pour les propriétaires à distance et les agences immobilières qui gèrent des biens de 200 m² minimum en location courte durée. Elle permet de faire appel facilement à des intervenants professionnels indépendants vérifiés et de suivre en direct le bon déroulement de l’entretien, du début à la fin.',
+            'Vimaiz est une plateforme de mise en relation et de gestion des interventions dédiée à l’entretien des propriétés d’exception de 200 m² et plus.',
+            'Elle permet aux propriétaires à distance et aux agences de gestion locative de publier leurs besoins et de faire appel à un réseau d’intervenants professionnels indépendants et vérifiés, disponibles pour réaliser des missions d’entretien.',
+            'Grâce à un espace dédié, chaque intervention peut être suivie et consultée : géolocalisation horodatée, horaires d’arrivée et de fin, durée de la mission et comptes rendus.',
+            'Vimaiz simplifie ainsi l’organisation des interventions, apporte davantage de visibilité sur l’entretien des propriétés et facilite la coordination entre les gestionnaires et les intervenants.',
+            'Vimaiz — Vos yeux là où vous ne pouvez pas être.',
         ],
     },
     {
         question: 'À qui s’adresse Vimaiz ?',
         answer: [
-            'Vimaiz s’adresse uniquement aux propriétaires de grands logements d’au moins 200 m² qui vivent loin de leur bien, ainsi qu’aux agences immobilières qui gèrent ces propriétés en location courte durée et souhaitent confier l’entretien à des intervenants professionnels indépendants vérifiés, tout en gardant un œil sur chaque intervention.',
+            'Vimaiz s’adresse aux propriétaires de propriétés d’exception de 200 m² et plus, qui résident à distance de leur bien, en France ou à l’étranger.',
+            'La plateforme s’adresse également aux agences immobilières et aux conciergeries spécialisées dans la gestion de propriétés en location saisonnière, qui souhaitent organiser leur entretien grâce à un réseau d’intervenants professionnels indépendants et vérifiés, tout en conservant une visibilité complète sur chaque intervention.',
         ],
     },
     {
@@ -559,7 +564,7 @@ export default function Welcome({
 
     return (
         <PublicLayout
-            title="VIMAIZ — Vous gérez ou possédez un grand bien de plus de 200 m² à distance ?"
+            title="VIMAIZ — Vous possédez ou gérez une propriété d’exception de 200 m² ou plus à distance ?"
             description="Propriétaires éloignés et agences immobilières de gestion, suivez chaque intervention de propreté en temps réel depuis votre espace Vimaiz et préservez la réputation de votre patrimoine."
         >
             {/* Volet 1 — Header / bloc héros */}
@@ -571,9 +576,9 @@ export default function Welcome({
                     <div>
                         <h1 className="rise-2 hero-title">
                             {/* Deux lignes fixes sur ordinateur et tablette */}
-                            <span className="hero-line">Vous gérez ou possédez un grand bien</span>{' '}
+                            <span className="hero-line">Vous possédez ou gérez une propriété</span>{' '}
                             <span className="hero-line">
-                                de <span className="hero-hl">plus de 200&nbsp;m²</span> à distance&nbsp;?
+                                d&apos;exception de <span className="hero-hl">200&nbsp;m² ou plus</span> à distance&nbsp;?
                             </span>
                         </h1>
                         <p className="hero-sub hero-sub-long rise-3">
@@ -671,8 +676,8 @@ export default function Welcome({
                     <div>
                         <h2>Ne stressez plus.</h2>
                         <p className="sec-sub">
-                            Propriétaires à distance et agences immobilières gérant des biens de
-                            200&nbsp;m² minimum en location courte durée.
+                            Propriétaires à distance et agences immobilières gérant des propriétés
+                            d&apos;exception de 200&nbsp;m² ou plus en location courte durée.
                         </p>
                         <p className="sec-sub">
                             De l&apos;arrivée jusqu&apos;au départ des intervenants, gardez une

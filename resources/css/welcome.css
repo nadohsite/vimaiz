@@ -3253,7 +3253,7 @@
 
     .welcome-page .hero .hero-title {
         font-size: 40px;
-        font-size: min(52px, calc(100cqw / 19.2));
+        font-size: min(50px, calc(100cqw / 21.2));
         line-height: 1.12;
         text-wrap: initial;
     }
@@ -3562,4 +3562,11 @@
     .welcome-page .hero .hero-sub.hero-sub-long {
         font-size: 15px;
     }
+}
+
+/* FAQ : réponses alignées à gauche, comme les questions (plus lisible
+   pour les réponses en plusieurs paragraphes) */
+.welcome-page .faq-a,
+.welcome-page .faq-a p {
+    text-align: left;
 }
