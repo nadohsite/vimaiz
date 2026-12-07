@@ -64,7 +64,7 @@ class SendEngagementReminders extends Command
                         continue;
                     }
 
-                    $missing = AgentProfileChecklist::missing($agent);
+                    $missing = AgentProfileChecklist::missingToStart($agent);
 
                     if (empty($missing)) {
                         continue; // profil complet

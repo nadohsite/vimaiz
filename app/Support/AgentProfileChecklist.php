@@ -109,9 +109,24 @@ class AgentProfileChecklist
         return $items;
     }
 
-    /** Vrai si l'intervenant a encore quelque chose à faire. */
+    /**
+     * Uniquement ce qui empêche de commencer une mission : c'est ce que
+     * réclame la relance « profil incomplet ». L'IBAN n'en fait pas partie :
+     * il n'est demandé qu'au moment de demander un retrait (portefeuille).
+     *
+     * @return list<array{key: string, label: string, action: string, url: string, blocking: bool}>
+     */
+    public static function missingToStart(User $agent): array
+    {
+        return array_values(array_filter(
+            self::missing($agent),
+            fn (array $item) => $item['blocking'],
+        ));
+    }
+
+    /** Vrai si l'intervenant a encore quelque chose à faire avant sa première mission. */
     public static function isIncomplete(User $agent): bool
     {
-        return self::missing($agent) !== [];
+        return self::missingToStart($agent) !== [];
     }
 }
