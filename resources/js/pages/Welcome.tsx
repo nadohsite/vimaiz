@@ -602,7 +602,7 @@ export default function Welcome({
     return (
         <PublicLayout
             title="VIMAIZ — Propriétés de 200 m² et plus en location saisonnière"
-            description="Des équipes d’intervenants prêtes à intervenir, sans avoir à les constituer. Postez votre besoin sur Vimaiz : nos équipes sur le terrain prennent le relais, sans recrutement ni désistement à gérer."
+            description="Des équipes d’intervenants prêtes à intervenir, sans avoir à les constituer. Postez votre besoin sur Vimaiz, nos équipes sur le terrain prennent le relais, sans recrutement ni désistement à gérer."
         >
             {/* Volet 1 — Header / bloc héros */}
             <section
@@ -624,9 +624,8 @@ export default function Welcome({
                             constituer.
                         </p>
                         <p className="hero-sub hero-sub-long rise-3">
-                            Postez votre besoin sur Vimaiz&nbsp;: nos équipes sur le terrain
-                            prennent le relais, et vous suivez l&apos;intervention en direct
-                            depuis votre espace.
+                            Postez votre besoin, nos équipes sur le terrain prennent le relais,
+                            suivez les interventions en direct depuis votre espace personnel.
                         </p>
                         <div className="hero-ctas rise-4">
                             <a className="btn btn-primary" href="#estimateur">
@@ -723,10 +722,12 @@ export default function Welcome({
                             indépendants.
                         </p>
                         <p className="sec-sub">
-                            Postez votre besoin&nbsp;: une équipe déjà constituée prend le
-                            relais. Plus de recrutement, plus de désistements de dernière
-                            minute à gérer, et vous suivez l&apos;intervention en direct depuis
-                            votre espace client.
+                            Postez votre besoin, une équipe déjà constituée prend le relais.
+                        </p>
+                        <p className="sec-sub">
+                            Plus de recrutement, plus de désistements de dernière minute à gérer,
+                            et vous suivez l&apos;intervention en direct depuis votre espace
+                            client.
                         </p>
                         <ul className="night-points">
                             {EQUIPES_POINTS.map((point) => (
@@ -826,7 +827,7 @@ export default function Welcome({
                             les éventuelles anomalies depuis votre espace client.
                         </p>
                         <p className="manifesto-signature">
-                            Vimaiz — Vos interventions suivies, où que vous soyez.
+                            Vimaiz — La force du terrain.
                         </p>
                     </div>
                     </div>

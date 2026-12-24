@@ -4,7 +4,7 @@ namespace App\Support;
 
 class EmailBranding
 {
-    public const SLOGAN = 'Des équipes prêtes à intervenir, sans avoir à les constituer.';
+    public const SLOGAN = 'Vimaiz — La force du terrain.';
 
     /**
      * Logo email optimisé (blanc sur fond transparent).
