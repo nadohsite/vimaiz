@@ -9,7 +9,7 @@
 
     <p>
         Un intervenant prévu n'est plus disponible pour votre intervention.
-        Votre paiement est bien enregistré et rien ne change pour vous : nous le remplaçons automatiquement par un autre professionnel certifié de votre secteur.
+        Votre paiement est bien enregistré et rien ne change pour vous : nous le remplaçons automatiquement par un autre intervenant professionnel de notre réseau dans votre secteur. Vous n'avez aucun désistement à gérer.
     </p>
 
     <div class="info-box">

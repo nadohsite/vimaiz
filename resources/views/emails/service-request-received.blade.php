@@ -7,7 +7,7 @@
 
     <p>Bonjour {{ $notifiable->preferredFirstName() ?: $notifiable->name }},</p>
 
-    <p>Nous avons bien enregistré votre demande d'intervention. Notre équipe vous envoie un devis forfaitaire sous 24 h, sans frais caché.</p>
+    <p>Nous avons bien enregistré votre demande d'intervention. Notre équipe vous envoie un devis forfaitaire sous 24 h, sans frais caché. Une fois le devis validé, une équipe d'intervenants de notre réseau prend le relais : vous n'avez personne à recruter.</p>
 
     <div class="success-box">
         <p><strong>Demande :</strong> {{ $serviceRequest->request_number }}</p>

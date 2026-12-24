@@ -30,24 +30,19 @@ const PROPRIETAIRE_FAQS = [
     {
         question: 'Qu’est-ce que Vimaiz ?',
         answer: [
-            'Vimaiz est une plateforme de mise en relation et de gestion des interventions dédiée à l’entretien des propriétés d’exception de 200 m² et plus.',
-            'Elle permet aux propriétaires à distance et aux agences de gestion locative de publier leurs besoins et de faire appel à un réseau d’intervenants professionnels indépendants et vérifiés, disponibles pour réaliser des missions d’entretien.',
-            'Grâce à un espace dédié, chaque intervention peut être suivie et consultée : géolocalisation horodatée, horaires d’arrivée et de fin, durée de la mission et comptes rendus.',
-            'Vimaiz simplifie ainsi l’organisation des interventions, apporte davantage de visibilité sur l’entretien des propriétés et facilite la coordination entre les gestionnaires et les intervenants.',
-            'Vimaiz — Vos yeux là où vous ne pouvez pas être.',
+            'Vimaiz est une plateforme qui met un réseau d’intervenants professionnels indépendants, sélectionnés et prêts à intervenir, au service des propriétaires et gestionnaires de grandes propriétés (200 m² minimum) en location courte durée. Vous postez votre besoin, nos équipes sur le terrain prennent le relais sans que vous ayez à recruter, et vous suivez l’intervention en direct depuis votre espace.',
         ],
     },
     {
         question: 'À qui s’adresse Vimaiz ?',
         answer: [
-            'Vimaiz s’adresse aux propriétaires de propriétés d’exception de 200 m² et plus, qui résident à distance de leur bien, en France ou à l’étranger.',
-            'La plateforme s’adresse également aux agences immobilières et aux conciergeries spécialisées dans la gestion de propriétés en location saisonnière, qui souhaitent organiser leur entretien grâce à un réseau d’intervenants professionnels indépendants et vérifiés, tout en conservant une visibilité complète sur chaque intervention.',
+            'Vimaiz s’adresse aux propriétaires de grandes propriétés (à partir de 200 m²), aux agences immobilières de gestion et aux conciergeries qui ne veulent plus subir le casse-tête de constituer des équipes de nettoyage ou de gérer les désistements de dernière minute.',
         ],
     },
     {
         question: 'Comment une intervention est-elle organisée ?',
         answer: [
-            'Vous indiquez vos dates, vos besoins et les exigences de votre propriété. Vimaiz organise ensuite l’intervention en co-assignant plusieurs intervenants professionnels indépendants selon la superficie et la charge de travail. L’intervention ne repose donc pas sur une personne seule.',
+            'Vous indiquez vos dates, vos besoins et les exigences de votre propriété. Une équipe d’intervenants professionnels indépendants de notre réseau, dimensionnée selon la superficie et la charge de travail, prend le relais. L’intervention ne repose jamais sur une personne seule, et vous n’avez ni à recruter ni à gérer les désistements.',
         ],
     },
     {
@@ -97,23 +92,58 @@ const PARCOURS_STEPS = [
     {
         title: 'Planifiez vos interventions',
         description:
-            'Indiquez les dates et horaires souhaités selon le calendrier de vos voyageurs.',
+            'Indiquez vos dates et horaires selon le calendrier de vos voyageurs.',
     },
     {
-        title: 'Précisez vos besoins et validez le devis',
+        title: 'Définissez vos besoins et validez votre devis',
         description:
-            'Ajoutez vos consignes particulières et découvrez le tarif forfaitaire avant validation.',
+            'Précisez vos consignes et découvrez votre tarif forfaitaire avant validation.',
     },
     {
-        title: 'Suivez chaque intervention',
+        title: 'Mobilisez une équipe et suivez son intervention',
         description:
-            'Consultez son déroulement, de l’arrivée au départ des intervenants.',
+            'Une équipe de notre réseau prend le relais. Suivez son arrivée, le déroulement et la fin de l’intervention en direct.',
     },
     {
-        title: 'Retrouvez vos documents en un clic',
+        title: 'Retrouvez tous vos documents',
         description:
-            'Rapports de fin d’intervention, historiques et factures : tous les documents de votre propriété, archivés et prêts à être consultés.',
+            'Consultez vos rapports, historiques et factures depuis votre espace client.',
     },
+];
+
+/**
+ * Bloc 2 « Des équipes mobilisables » : photos réalistes demandées par le
+ * cahier des charges de la page d'accueil (décembre 2026). Déposer chaque
+ * photo dans public/images/accueil/ puis renseigner son chemin dans `src`
+ * (ex. '/images/accueil/equipe-arrivee-villa.jpg').
+ * Tant que les 4 photos ne sont pas toutes renseignées, la production garde
+ * l'ancien visuel (photo + suivi animé) ; en local, la grille s'affiche avec
+ * des emplacements vides pour visualiser la mise en page.
+ */
+const EQUIPES_PHOTOS: { src: string | null; alt: string }[] = [
+    {
+        src: null,
+        alt: 'Une équipe d’intervenants arrivant à l’entrée d’une grande villa de vacances',
+    },
+    {
+        src: null,
+        alt: 'Deux intervenants professionnels en mission dans une grande propriété',
+    },
+    {
+        src: null,
+        alt: 'Préparation des chambres avant l’arrivée des voyageurs',
+    },
+    {
+        src: null,
+        alt: 'Un intervenant consultant sa checklist sur tablette',
+    },
+];
+
+const EQUIPES_POINTS = [
+    'Des équipes organisées pour intervenir dans les grandes propriétés.',
+    'Arrivée des intervenants confirmée par géolocalisation.',
+    'Checklists renseignées au fur et à mesure de l’intervention.',
+    'Anomalies signalées dans un rapport avec photos.',
 ];
 
 /** Exemple de suivi affiché sur l'accueil (maquette illustrative). */
@@ -131,7 +161,7 @@ const SUIVI_EXEMPLE: {
     {
         time: '09:05',
         title: 'Intervention démarrée',
-        detail: '3 intervenants co-assignés pour 340 m²',
+        detail: 'Équipe de 3 intervenants pour 340 m²',
     },
     {
         time: '11:48',
@@ -303,8 +333,8 @@ function isLocalHost() {
 }
 
 const TRUST_ITEMS = [
-    'Vous programmez',
-    'Vimaiz co-assigne une équipe',
+    'Vous publiez votre besoin',
+    'Une équipe prend le relais',
     'L’intervention est suivie',
     'Vous êtes informé',
 ];
@@ -493,6 +523,13 @@ export default function Welcome({
     const [timeValue, setTimeValue] = useState('10:00');
     const [openFaq, setOpenFaq] = useState<string | null>(null);
 
+    // Bloc 2 : grille de photos dès que les 4 photos sont fournies ; en local,
+    // affichée aussi avec emplacements vides pour préparer la mise en page.
+    const allEquipesPhotos = EQUIPES_PHOTOS.every((photo) => Boolean(photo.src));
+    const [localPreview, setLocalPreview] = useState(false);
+    useEffect(() => setLocalPreview(isLocalHost()), []);
+    const showEquipesPhotos = allEquipesPhotos || localPreview;
+
     const surface = Math.max(MIN_SURFACE, surfaceValue);
     // Brief « Estimateur » : surface totale cumulée (principale + annexes),
     // tarif au m² selon le palier, puis options ajoutées au forfait.
@@ -564,8 +601,8 @@ export default function Welcome({
 
     return (
         <PublicLayout
-            title="VIMAIZ — Vous possédez ou gérez une propriété d’exception de 200 m² ou plus à distance ?"
-            description="Propriétaires éloignés et agences immobilières de gestion, suivez chaque intervention de propreté en temps réel depuis votre espace Vimaiz et préservez la réputation de votre patrimoine."
+            title="VIMAIZ — Propriétés de 200 m² et plus en location saisonnière"
+            description="Des équipes d’intervenants prêtes à intervenir, sans avoir à les constituer. Postez votre besoin sur Vimaiz : nos équipes sur le terrain prennent le relais, sans recrutement ni désistement à gérer."
         >
             {/* Volet 1 — Header / bloc héros */}
             <section
@@ -574,24 +611,29 @@ export default function Welcome({
             >
                 <div className="hero-grid">
                     <div>
-                        <h1 className="rise-2 hero-title">
-                            {/* Deux lignes fixes sur ordinateur et tablette */}
-                            <span className="hero-line">Vous possédez ou gérez une propriété</span>{' '}
+                        <h1 className="rise-2 hero-title hero-title-target">
+                            {/* Deux lignes fixes sur ordinateur et tablette ;
+                                « 200 m² et plus » mis en avant pour identifier la cible */}
                             <span className="hero-line">
-                                d&apos;exception de <span className="hero-hl">200&nbsp;m² ou plus</span> à distance&nbsp;?
-                            </span>
+                                Propriétés de <span className="hero-hl">200&nbsp;m² et plus</span>
+                            </span>{' '}
+                            <span className="hero-line">en location saisonnière</span>
                         </h1>
+                        <p className="hero-promise rise-3">
+                            Des équipes d&apos;intervenants prêtes à intervenir, sans avoir à les
+                            constituer.
+                        </p>
                         <p className="hero-sub hero-sub-long rise-3">
-                            Propriétaires éloignés et agences immobilières de gestion, suivez chaque
-                            intervention de propreté en temps réel depuis votre espace Vimaiz et
-                            préservez la réputation de votre patrimoine.
+                            Postez votre besoin sur Vimaiz&nbsp;: nos équipes sur le terrain
+                            prennent le relais, et vous suivez l&apos;intervention en direct
+                            depuis votre espace.
                         </p>
                         <div className="hero-ctas rise-4">
                             <a className="btn btn-primary" href="#estimateur">
                                 Programmer une intervention
                             </a>
                             <a className="btn btn-ghost" href="#steps">
-                                Comment ça fonctionne
+                                Comment ça fonctionne&nbsp;?
                             </a>
                         </div>
                         <div className="trust-row trust-marquee">
@@ -670,48 +712,77 @@ export default function Welcome({
                 </div>
             </section>
 
-            {/* Volet 1.2 — Pourquoi Vimaiz */}
+            {/* Bloc 2 — Des équipes mobilisables (remplace « Ne stressez plus ») */}
             <section id="pourquoi" className="night-band">
                 <div className="wrap night-grid">
                     <div>
-                        <h2>Ne stressez plus.</h2>
+                        <h2>Des équipes mobilisables.</h2>
                         <p className="sec-sub">
-                            Propriétaires à distance et agences immobilières gérant des propriétés
-                            d&apos;exception de 200&nbsp;m² ou plus en location courte durée.
+                            Pour vos propriétés de 200&nbsp;m² et plus en location saisonnière,
+                            Vimaiz vous donne accès à un réseau d&apos;intervenants professionnels
+                            indépendants.
                         </p>
                         <p className="sec-sub">
-                            De l&apos;arrivée jusqu&apos;au départ des intervenants, gardez une
-                            visibilité totale sur chaque prestation.
+                            Postez votre besoin&nbsp;: une équipe déjà constituée prend le
+                            relais. Plus de recrutement, plus de désistements de dernière
+                            minute à gérer, et vous suivez l&apos;intervention en direct depuis
+                            votre espace client.
                         </p>
                         <ul className="night-points">
-                            <li>Arrivée de chaque intervenant validée par géolocalisation.</li>
-                            <li>Liste de contrôle renseignée par les intervenants.</li>
-                            <li>Photos transmises uniquement en cas d&apos;anomalie constatée.</li>
+                            {EQUIPES_POINTS.map((point) => (
+                                <li key={point}>{point}</li>
+                            ))}
                         </ul>
                     </div>
-                    <div className="report-stage">
-                        <img
-                            className="report-photo"
-                            src={PHOTOS.interieur}
-                            alt="Grand salon lumineux d'un chalet, avec poutres apparentes et baies vitrées"
-                            width={1100}
-                            height={820}
-                            loading="lazy"
-                            decoding="async"
-                        />
-                        <LiveReport />
-                    </div>
+                    {showEquipesPhotos ? (
+                        <div className="team-photos" aria-label="Les équipes Vimaiz en intervention">
+                            {EQUIPES_PHOTOS.map((photo, index) =>
+                                photo.src ? (
+                                    <img
+                                        key={photo.alt}
+                                        className={`team-photo team-photo-${index + 1}`}
+                                        src={photo.src}
+                                        alt={photo.alt}
+                                        width={800}
+                                        height={600}
+                                        loading="lazy"
+                                        decoding="async"
+                                    />
+                                ) : (
+                                    <div
+                                        key={photo.alt}
+                                        className={`team-photo team-photo-${index + 1} team-photo-empty`}
+                                    >
+                                        <span>Photo à fournir&nbsp;: {photo.alt}</span>
+                                    </div>
+                                ),
+                            )}
+                        </div>
+                    ) : (
+                        <div className="report-stage">
+                            <img
+                                className="report-photo"
+                                src={PHOTOS.interieur}
+                                alt="Grand salon lumineux d'un chalet, avec poutres apparentes et baies vitrées"
+                                width={1100}
+                                height={820}
+                                loading="lazy"
+                                decoding="async"
+                            />
+                            <LiveReport />
+                        </div>
+                    )}
                 </div>
             </section>
 
-            {/* Volet 3 — Le Parcours */}
+            {/* Bloc 3 — Organisation des interventions */}
             <section id="steps" className="welcome-section">
                 <div className="wrap">
                     <div className="sec-head sec-head-center">
-                        <h2>Un accompagnement premium, adapté à votre propriété.</h2>
+                        <h2>Une organisation pensée pour les grandes propriétés en location saisonnière.</h2>
                         <p className="sec-sub">
-                            Chaque propriété a ses propres exigences. Vimaiz organise son suivi
-                            autour de vos besoins, avec un devis forfaitaire transparent.
+                            De la préparation de votre propriété au suivi de chaque intervention,
+                            Vimaiz centralise votre organisation.
                         </p>
                     </div>
                     <div className="steps steps-5">
@@ -742,20 +813,20 @@ export default function Welcome({
                     <div className="manifesto-head">
                         <p className="sec-eyebrow manifesto-eyebrow">Notre conviction</p>
                         <h2 className="manifesto-quote">
-                            L&apos;éloignement ne doit jamais signifier la perte de contrôle.
+                            Même à distance, gardez la maîtrise de chaque intervention.
                         </h2>
                     </div>
                     <div className="manifesto-body">
                         <p>
-                            Votre propriété mérite la même attention, que vous soyez sur place
-                            ou à des centaines de kilomètres.
+                            Votre propriété mérite une attention constante, que vous soyez sur
+                            place ou à des centaines de kilomètres.
                         </p>
                         <p>
-                            Chez Vimaiz, la technologie est au service d&apos;un suivi rigoureux
-                            et structuré de chaque intervention.
+                            Avec Vimaiz, suivez l&apos;arrivée des équipes, les étapes réalisées et
+                            les éventuelles anomalies depuis votre espace client.
                         </p>
                         <p className="manifesto-signature">
-                            Vimaiz — Vos yeux là où vous ne pouvez pas être.
+                            Vimaiz — Vos interventions suivies, où que vous soyez.
                         </p>
                     </div>
                     </div>

@@ -7,7 +7,7 @@
 
     <p>Bonjour {{ $notifiable->preferredFirstName() ?: $notifiable->name }},</p>
 
-    <p>Votre logement est enregistré sur Vimaiz, mais aucune intervention n'est planifiée pour le moment. Préparez dès maintenant l'arrivée de vos prochains voyageurs, même à distance.</p>
+    <p>Votre logement est enregistré sur Vimaiz, mais aucune intervention n'est planifiée pour le moment. Préparez dès maintenant l'arrivée de vos prochains voyageurs : une équipe d'intervenants de notre réseau est prête à prendre le relais.</p>
 
     <div class="success-box">
         <p><strong>Votre logement :</strong> enregistré, prêt à être pris en charge</p>
@@ -18,7 +18,8 @@
         <p><strong>Pourquoi planifier maintenant ?</strong></p>
         <p>• Vous choisissez la date selon les rotations de vos voyageurs</p>
         <p>• Devis forfaitaire clair avant tout paiement, sans frais caché</p>
-        <p>• Une équipe dimensionnée selon la superficie de votre logement</p>
+        <p>• Une équipe déjà constituée, dimensionnée selon la superficie de votre logement</p>
+        <p>• Aucun recrutement ni désistement de dernière minute à gérer</p>
         <p>• Arrivée confirmée par géolocalisation, suivi en temps réel</p>
         <p>• 48 h pour valider le rapport avant tout paiement des intervenants</p>
     </div>

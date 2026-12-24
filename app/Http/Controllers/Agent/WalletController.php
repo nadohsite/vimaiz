@@ -204,12 +204,23 @@ class WalletController extends Controller
                 (float) $request->validated('amount'),
                 $agentProfile
             );
-
-            User::notifyAdmins(new WithdrawalRequestNotification($transaction, $user));
-
-            return redirect()->back()->with('success', 'Demande de retrait soumise avec succès !');
         } catch (\Exception $e) {
             return redirect()->back()->withErrors(['amount' => $e->getMessage()]);
         }
+
+        // La notification des admins (e-mail SMTP + base) part APRÈS l'envoi de
+        // la réponse au navigateur : en prod, un SMTP lent faisait dépasser le
+        // délai PHP-FPM/Nginx et l'intervenant voyait une page d'erreur alors
+        // que sa demande était déjà enregistrée (risque de double retrait).
+        // Une panne de mail est journalisée sans bloquer la demande.
+        dispatch(function () use ($transaction, $user) {
+            try {
+                User::notifyAdmins(new WithdrawalRequestNotification($transaction, $user));
+            } catch (\Throwable $e) {
+                report($e);
+            }
+        })->afterResponse();
+
+        return redirect()->back()->with('success', 'Demande de retrait soumise avec succès !');
     }
 }

@@ -3570,3 +3570,90 @@
 .welcome-page .faq-a p {
     text-align: left;
 }
+
+
+/* ================================================================ REPOSITIONNEMENT (cahier des charges accueil, décembre 2026)
+   Header : « 200 m² et plus » lisible au premier regard ; promesse mise en
+   avant sous le titre. Bloc 2 : grille de 4 photos d'équipes. */
+
+/* Titre plus court que l'ancienne question : on l'affiche plus grand,
+   toujours sur 2 lignes fixes à partir de la tablette. */
+@media (min-width: 641px) {
+    .welcome-page .hero .hero-title.hero-title-target {
+        font-size: 46px;
+        font-size: min(62px, calc(100cqw / 15.5));
+        line-height: 1.08;
+    }
+}
+
+.welcome-page .hero-title-target .hero-hl {
+    font-weight: 800;
+}
+
+.welcome-page .hero .hero-promise {
+    margin: 20px 0 0;
+    max-width: 40ch;
+    font-size: 20px;
+    line-height: 1.45;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.welcome-page .hero .hero-promise + .hero-sub {
+    margin-top: 12px;
+}
+
+@media (max-width: 640px) {
+    .welcome-page .hero .hero-promise {
+        margin-top: 14px;
+        font-size: 17px;
+    }
+}
+
+/* Bloc 2 « Des équipes mobilisables » : 4 photos en mosaïque */
+.welcome-page .team-photos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.welcome-page .team-photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow-card);
+}
+
+/* Décalage léger de la 2e colonne pour un rendu plus éditorial */
+@media (min-width: 921px) {
+    .welcome-page .team-photo-2,
+    .welcome-page .team-photo-4 {
+        transform: translateY(28px);
+    }
+}
+
+.welcome-page .team-photo-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    border: 2px dashed var(--border-strong);
+    box-shadow: none;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--stone);
+}
+
+@media (max-width: 640px) {
+    .welcome-page .team-photos {
+        gap: 10px;
+    }
+
+    .welcome-page .team-photo {
+        border-radius: var(--radius);
+    }
+}

@@ -4,7 +4,7 @@ namespace App\Support;
 
 class EmailBranding
 {
-    public const SLOGAN = 'Vos yeux là où vous n’en avez pas.';
+    public const SLOGAN = 'Des équipes prêtes à intervenir, sans avoir à les constituer.';
 
     /**
      * Logo email optimisé (blanc sur fond transparent).

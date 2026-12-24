@@ -115,7 +115,7 @@ export default function AuthSplitLayout({
                         </div>
                         <div className="rounded-xl border border-white/20 bg-white/10 p-3 backdrop-blur-md xl:p-4">
                             <Clock className="mb-2 h-5 w-5 text-white/90 xl:h-6 xl:w-6" />
-                            <p className="text-sm font-medium">Intervenants professionnels indépendants</p>
+                            <p className="text-sm font-medium">Équipes prêtes à intervenir</p>
                         </div>
                         <div className="rounded-xl border border-white/20 bg-white/10 p-3 backdrop-blur-md xl:p-4">
                             <CheckCircle className="mb-2 h-5 w-5 text-white/90 xl:h-6 xl:w-6" />
@@ -123,7 +123,7 @@ export default function AuthSplitLayout({
                         </div>
                         <div className="rounded-xl border border-white/20 bg-white/10 p-3 backdrop-blur-md xl:p-4">
                             <Crown className="mb-2 h-5 w-5 text-white/90 xl:h-6 xl:w-6" />
-                            <p className="text-sm font-medium">Suivi à distance de chaque intervention</p>
+                            <p className="text-sm font-medium">Suivi en direct de chaque intervention</p>
                         </div>
                     </motion.div>
                 </div>
