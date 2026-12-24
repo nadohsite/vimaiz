@@ -24,7 +24,7 @@
         <p>• 48 h pour valider le rapport avant tout paiement des intervenants</p>
     </div>
 
-    <p>Programmez votre intervention en quelques clics depuis votre espace client.</p>
+    <p>Programmez votre intervention en quelques clics depuis votre espace personnel.</p>
 
     <p class="cta" style="text-align:center !important; margin:24px 0;">
         <a href="{{ url('/client/requests/create') }}" class="button">

@@ -107,7 +107,7 @@ const PARCOURS_STEPS = [
     {
         title: 'Retrouvez tous vos documents',
         description:
-            'Consultez vos rapports, historiques et factures depuis votre espace client.',
+            'Consultez vos rapports, historiques et factures depuis votre espace personnel.',
     },
 ];
 
@@ -727,7 +727,7 @@ export default function Welcome({
                         <p className="sec-sub">
                             Plus de recrutement, plus de désistements de dernière minute à gérer,
                             et vous suivez l&apos;intervention en direct depuis votre espace
-                            client.
+                            personnel.
                         </p>
                         <ul className="night-points">
                             {EQUIPES_POINTS.map((point) => (
@@ -824,7 +824,7 @@ export default function Welcome({
                         </p>
                         <p>
                             Avec Vimaiz, suivez l&apos;arrivée des équipes, les étapes réalisées et
-                            les éventuelles anomalies depuis votre espace client.
+                            les éventuelles anomalies depuis votre espace personnel.
                         </p>
                         <p className="manifesto-signature">
                             Vimaiz — La force du terrain.
