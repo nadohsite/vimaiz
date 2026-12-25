@@ -111,34 +111,6 @@ const PARCOURS_STEPS = [
     },
 ];
 
-/**
- * Bloc 2 « Des équipes mobilisables » : photos réalistes demandées par le
- * cahier des charges de la page d'accueil (décembre 2026). Déposer chaque
- * photo dans public/images/accueil/ puis renseigner son chemin dans `src`
- * (ex. '/images/accueil/equipe-arrivee-villa.jpg').
- * Tant que les 4 photos ne sont pas toutes renseignées, la production garde
- * l'ancien visuel (photo + suivi animé) ; en local, la grille s'affiche avec
- * des emplacements vides pour visualiser la mise en page.
- */
-const EQUIPES_PHOTOS: { src: string | null; alt: string }[] = [
-    {
-        src: null,
-        alt: 'Une équipe d’intervenants arrivant à l’entrée d’une grande villa de vacances',
-    },
-    {
-        src: null,
-        alt: 'Deux intervenants professionnels en mission dans une grande propriété',
-    },
-    {
-        src: null,
-        alt: 'Préparation des chambres avant l’arrivée des voyageurs',
-    },
-    {
-        src: null,
-        alt: 'Un intervenant consultant sa checklist sur tablette',
-    },
-];
-
 const EQUIPES_POINTS = [
     'Des équipes organisées pour intervenir dans les grandes propriétés.',
     'Arrivée des intervenants confirmée par géolocalisation.',
@@ -253,15 +225,18 @@ function LiveReport() {
  * Servies depuis le CDN Unsplash ; à rapatrier dans /public/images avant
  * la mise en production si l'on veut s'affranchir du CDN.
  */
-const unsplash = (id: string, w: number, h: number) =>
-    `https://images.unsplash.com/photo-${id}?w=${w}&h=${h}&fit=crop&auto=format&q=72`;
+// Photos Pexels gratuites (licence Pexels : usage commercial autorisé,
+// crédit facultatif) : équipes d'intervenants en mission, séries de
+// Tima Miroshnichenko.
+const pexels = (id: number, w: number, h: number) =>
+    `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}&h=${h}&fit=crop`;
 
 const PHOTOS = {
-    hero: unsplash('1596178067639-5c6e68aea6dc', 1100, 900), // The Anam
-    interieur: unsplash('1780391592801-5e8867523492', 1100, 820), // Valentin Ducrettet
-    manifeste: unsplash('1543489822-c49534f3271f', 1800, 900), // big.tiny.belly
-    heroSalon: unsplash('1721222203415-69033eaf3bd1', 600, 760), // Sanju Pandita
-    heroJardin: unsplash('1582610116397-edb318620f90', 520, 400), // Dinuka Lankaloka
+    hero: pexels(6196685, 1100, 900), // équipe arrivant à une maison
+    interieur: pexels(6195125, 1100, 820), // équipe équipée dans un salon
+    manifeste: pexels(6196222, 1800, 900), // équipe devant une maison
+    heroSalon: pexels(6197116, 600, 760), // intervenants en mission
+    heroJardin: pexels(6197108, 520, 400), // équipe nettoyant une salle à manger
 };
 
 /**
@@ -523,13 +498,6 @@ export default function Welcome({
     const [timeValue, setTimeValue] = useState('10:00');
     const [openFaq, setOpenFaq] = useState<string | null>(null);
 
-    // Bloc 2 : grille de photos dès que les 4 photos sont fournies ; en local,
-    // affichée aussi avec emplacements vides pour préparer la mise en page.
-    const allEquipesPhotos = EQUIPES_PHOTOS.every((photo) => Boolean(photo.src));
-    const [localPreview, setLocalPreview] = useState(false);
-    useEffect(() => setLocalPreview(isLocalHost()), []);
-    const showEquipesPhotos = allEquipesPhotos || localPreview;
-
     const surface = Math.max(MIN_SURFACE, surfaceValue);
     // Brief « Estimateur » : surface totale cumulée (principale + annexes),
     // tarif au m² selon le palier, puis options ajoutées au forfait.
@@ -666,7 +634,7 @@ export default function Welcome({
                             ) : (
                                 <img
                                     src={PHOTOS.hero}
-                                    alt="Grande villa avec piscine entourée de palmiers"
+                                    alt="Une équipe d'intervenants arrivant avec son matériel à l'entrée d'une maison"
                                     width={1100}
                                     height={900}
                                     fetchPriority="high"
@@ -676,7 +644,7 @@ export default function Welcome({
                         <img
                             className="hero-media-side"
                             src={PHOTOS.heroSalon}
-                            alt="Salon spacieux et lumineux d'une grande résidence"
+                            alt="Intervenants professionnels en mission dans une grande maison lumineuse"
                             width={600}
                             height={760}
                             loading="lazy"
@@ -685,7 +653,7 @@ export default function Welcome({
                         <img
                             className="hero-media-top"
                             src={PHOTOS.heroJardin}
-                            alt="Maison avec piscine et jardin"
+                            alt="Équipe d'intervenants nettoyant une salle à manger"
                             width={520}
                             height={400}
                             loading="lazy"
@@ -735,44 +703,18 @@ export default function Welcome({
                             ))}
                         </ul>
                     </div>
-                    {showEquipesPhotos ? (
-                        <div className="team-photos" aria-label="Les équipes Vimaiz en intervention">
-                            {EQUIPES_PHOTOS.map((photo, index) =>
-                                photo.src ? (
-                                    <img
-                                        key={photo.alt}
-                                        className={`team-photo team-photo-${index + 1}`}
-                                        src={photo.src}
-                                        alt={photo.alt}
-                                        width={800}
-                                        height={600}
-                                        loading="lazy"
-                                        decoding="async"
-                                    />
-                                ) : (
-                                    <div
-                                        key={photo.alt}
-                                        className={`team-photo team-photo-${index + 1} team-photo-empty`}
-                                    >
-                                        <span>Photo à fournir&nbsp;: {photo.alt}</span>
-                                    </div>
-                                ),
-                            )}
-                        </div>
-                    ) : (
-                        <div className="report-stage">
-                            <img
-                                className="report-photo"
-                                src={PHOTOS.interieur}
-                                alt="Grand salon lumineux d'un chalet, avec poutres apparentes et baies vitrées"
-                                width={1100}
-                                height={820}
-                                loading="lazy"
-                                decoding="async"
-                            />
-                            <LiveReport />
-                        </div>
-                    )}
+                    <div className="report-stage">
+                        <img
+                            className="report-photo"
+                            src={PHOTOS.interieur}
+                            alt="Équipe d'intervenants équipée, prête à intervenir dans un salon"
+                            width={1100}
+                            height={820}
+                            loading="lazy"
+                            decoding="async"
+                        />
+                        <LiveReport />
+                    </div>
                 </div>
             </section>
 
