@@ -111,34 +111,6 @@ const PARCOURS_STEPS = [
     },
 ];
 
-/**
- * Bloc 2 « Des équipes mobilisables » : photos réalistes demandées par le
- * cahier des charges de la page d'accueil (décembre 2026). Déposer chaque
- * photo dans public/images/accueil/ puis renseigner son chemin dans `src`
- * (ex. '/images/accueil/equipe-arrivee-villa.jpg').
- * Tant que les 4 photos ne sont pas toutes renseignées, la production garde
- * l'ancien visuel (photo + suivi animé) ; en local, la grille s'affiche avec
- * des emplacements vides pour visualiser la mise en page.
- */
-const EQUIPES_PHOTOS: { src: string | null; alt: string }[] = [
-    {
-        src: null,
-        alt: 'Une équipe d’intervenants arrivant à l’entrée d’une grande villa de vacances',
-    },
-    {
-        src: null,
-        alt: 'Deux intervenants professionnels en mission dans une grande propriété',
-    },
-    {
-        src: null,
-        alt: 'Préparation des chambres avant l’arrivée des voyageurs',
-    },
-    {
-        src: null,
-        alt: 'Un intervenant consultant sa checklist sur tablette',
-    },
-];
-
 const EQUIPES_POINTS = [
     'Des équipes organisées pour intervenir dans les grandes propriétés.',
     'Arrivée des intervenants confirmée par géolocalisation.',
@@ -263,6 +235,34 @@ const PHOTOS = {
     heroSalon: unsplash('1721222203415-69033eaf3bd1', 600, 760), // Sanju Pandita
     heroJardin: unsplash('1582610116397-edb318620f90', 520, 400), // Dinuka Lankaloka
 };
+
+/**
+ * Bloc 2 « Des équipes mobilisables » : photos Unsplash libres de droits
+ * (licence Unsplash, usage commercial autorisé, crédit facultatif).
+ * Pour passer à des photos maison : déposer les fichiers dans
+ * public/images/accueil/ et remplacer `src` par leur chemin
+ * (ex. '/images/accueil/equipe-arrivee-villa.jpg').
+ * Si une photo est mise à null, la production revient à l'ancien visuel
+ * (photo + suivi animé) tant que les 4 ne sont pas renseignées.
+ */
+const EQUIPES_PHOTOS: { src: string | null; alt: string }[] = [
+    {
+        src: unsplash('1696087636176-b689cb60b9b1', 800, 600), // Adam Papp
+        alt: 'Entrée d’une villa de vacances blanche, entourée de verdure',
+    },
+    {
+        src: unsplash('1758273238415-01ec03d9ef27', 800, 600), // Vitaly Gariev
+        alt: 'Intervenante nettoyant le sol d’un grand salon lumineux',
+    },
+    {
+        src: unsplash('1686828751885-040f0a0fb77a', 800, 600), // Slaapwijsheid.nl
+        alt: 'Préparation d’une chambre avant l’arrivée des voyageurs',
+    },
+    {
+        src: unsplash('1759661937582-0ccd5dacf20f', 800, 600), // Jakub Żerdzicki
+        alt: 'Checklist d’intervention cochée sur tablette',
+    },
+];
 
 /**
  * Vidéo du héros : renseigner le chemin (ex. '/videos/vimaiz.mp4', fichier
