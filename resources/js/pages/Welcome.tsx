@@ -225,18 +225,19 @@ function LiveReport() {
  * Servies depuis le CDN Unsplash ; à rapatrier dans /public/images avant
  * la mise en production si l'on veut s'affranchir du CDN.
  */
-// Photos Pexels gratuites (licence Pexels : usage commercial autorisé,
-// crédit facultatif) : équipes d'intervenants en mission, séries de
-// Tima Miroshnichenko.
-const pexels = (id: number, w: number, h: number) =>
-    `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}&h=${h}&fit=crop`;
-
+// Illustrations de la page d'accueil, toutes dans le même style (équipes
+// en tenue bleu marine, palette blanc / bleu) :
+// - fichiers fournis par le client, recadrés, dans public/images/accueil/ ;
+// - deux illustrations générées (Creative Claw) dans ce même style, servies
+//   depuis leur adresse permanente.
 const PHOTOS = {
-    hero: pexels(6196685, 1100, 900), // équipe arrivant à une maison
-    interieur: pexels(6195125, 1100, 820), // équipe équipée dans un salon
-    manifeste: pexels(6196222, 1800, 900), // équipe devant une maison
-    heroSalon: pexels(6197116, 600, 760), // intervenants en mission
-    heroJardin: pexels(6197108, 520, 400), // équipe nettoyant une salle à manger
+    hero: '/images/accueil/hero-equipe-arrivee.jpg', // équipe arrivant à la villa
+    heroSalon: '/images/accueil/hero-equipe-villa.jpg', // équipe en mission dans la villa
+    heroJardin:
+        'https://cdn.creativeclaw.co/u/4078501e/images/1c336ec7-6000-4980-b57c-576149b31b6a.jpg', // chambre préparée
+    interieur:
+        'https://cdn.creativeclaw.co/u/4078501e/images/efb1c82e-0e56-429f-952b-11d1d5ae9f00.jpg', // équipe prête, terrasse
+    manifeste: '/images/accueil/conviction-suivi-tablette.jpg', // suivi sur tablette
 };
 
 /**
@@ -634,7 +635,7 @@ export default function Welcome({
                             ) : (
                                 <img
                                     src={PHOTOS.hero}
-                                    alt="Une équipe d'intervenants arrivant avec son matériel à l'entrée d'une maison"
+                                    alt="Une équipe d'intervenants arrivant avec son matériel à l'entrée d'une villa"
                                     width={1100}
                                     height={900}
                                     fetchPriority="high"
@@ -644,7 +645,7 @@ export default function Welcome({
                         <img
                             className="hero-media-side"
                             src={PHOTOS.heroSalon}
-                            alt="Intervenants professionnels en mission dans une grande maison lumineuse"
+                            alt="Intervenants en mission dans le salon d'une grande villa lumineuse"
                             width={600}
                             height={760}
                             loading="lazy"
@@ -653,7 +654,7 @@ export default function Welcome({
                         <img
                             className="hero-media-top"
                             src={PHOTOS.heroJardin}
-                            alt="Équipe d'intervenants nettoyant une salle à manger"
+                            alt="Deux intervenants préparant une chambre avant l'arrivée des voyageurs"
                             width={520}
                             height={400}
                             loading="lazy"
@@ -707,7 +708,7 @@ export default function Welcome({
                         <img
                             className="report-photo"
                             src={PHOTOS.interieur}
-                            alt="Équipe d'intervenants équipée, prête à intervenir dans un salon"
+                            alt="Une équipe d'intervenants prête à intervenir sur la terrasse d'une villa"
                             width={1100}
                             height={820}
                             loading="lazy"

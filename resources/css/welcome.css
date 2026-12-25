@@ -3591,7 +3591,8 @@
 }
 
 .welcome-page .hero .hero-promise {
-    margin: 20px 0 0;
+    /* centré comme le titre et le sous-titre du héros */
+    margin: 20px auto 0;
     max-width: 40ch;
     font-size: 20px;
     line-height: 1.45;
